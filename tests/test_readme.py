@@ -100,7 +100,7 @@ def test_brand_asset_and_attribution():
         ("brand/icon.png", (256, 256)),
         ("brand/icon@2x.png", (512, 512)),
     ):
-        with Image.open(COMPONENT / icon_path) as image:
+        with Image.open(COMPONENT / icon_path, formats=("PNG",)) as image:
             assert image.format == "PNG"
             assert image.size == expected_size
             assert not image.info
@@ -125,7 +125,7 @@ def test_native_setup_screenshots_are_optional_and_metadata_free():
     readme = (ROOT / "README.md").read_text()
     screenshots = re.findall(r"!\[[^\]]+\]\((docs/images/[^)]+)\)", readme)
     for name in screenshots:
-        with Image.open(ROOT / name) as image:
+        with Image.open(ROOT / name, formats=("PNG",)) as image:
             assert image.format == "PNG"
             assert 256 <= image.width <= 1600
             assert 256 <= image.height <= 2000
