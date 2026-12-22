@@ -4,11 +4,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    groups:
-      home-assistant:
-        patterns:
-          - homeassistant
-          - pytest-homeassistant
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
