@@ -67,7 +67,7 @@ def test_readme_chip_standard():
             assert (ROOT / link).is_file()
     assert [alt for alt, _, _ in chips] == [
         "CI: workflow",
-        "HA tested: 2026.11.0",
+        "HA tested: 2026.12.3",
         "License: MIT",
         "Distribution: HACS custom",
     ]
