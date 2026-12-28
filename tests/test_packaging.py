@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.mark.parametrize("filename", ["LICENSE", "NOTICE.md"])
 def test_source_download_includes_notices(filename):
-    """HACS downloads the component subtree, not repository-root notices."""
+    """Keep distribution notices in the component subtree for HACS."""
     assert (ROOT / PREFIX / filename).read_bytes() == (ROOT / filename).read_bytes()
 
 
@@ -181,9 +181,8 @@ def test_metadata_agrees_with_distribution():
     assert manifest["documentation"] == "https://github.com/ColeMundus/ha-clash-royale"
     assert manifest["issue_tracker"] == manifest["documentation"] + "/issues"
     assert hacs["homeassistant"] == "2026.11.0"
-    # Default HACS source extraction needs component-local legal files; the
-    # manual ZIP intentionally has a different full custom_components layout.
-    assert not hacs.get("zip_release", False)
+    assert hacs["zip_release"] is True
+    assert hacs["filename"] == "hacs.zip"
 
 
 def test_player_tag_field_explains_format_and_location():
